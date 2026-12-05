@@ -1,7 +1,9 @@
 name: fetch
 on:
+  # Normally started every 5 minutes by the Cloudflare Worker (workflow_dispatch).
+  # This hourly schedule is only a backup in case the Worker can't reach GitHub.
   schedule:
-    - cron: "3,13,23,33,43,53 * * * *"
+    - cron: "33 * * * *"
   workflow_dispatch:
 concurrency:
   group: fetch
