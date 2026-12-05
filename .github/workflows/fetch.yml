@@ -1,0 +1,22 @@
+name: fetch
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node fetch.mjs
+        env:
+          INGEST_TOKEN: ${{ secrets.INGEST_TOKEN }}
